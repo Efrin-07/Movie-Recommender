@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>🎬 Movie Recommendation System</h1>
+
+    <form method="POST">
+        <label for="movie">Enter a movie title:</label><br><br>
+        <input type="text" id="movie" name="movie" value="{{ movie }}" required>
+        <button type="submit">Get Recommendations</button>
+    </form>
+
+    {% if recommendations %}
+    <h2>Recommendations for "{{ movie }}":</h2>
+    <ul style="list-style:none; padding:0;">
+        {% for rec in recommendations %}
+            <li style="margin-bottom:20px;">
+                <strong>{{ rec.title }}</strong><br>
+                {% if rec.poster %}
+                    <img src="{{ rec.poster }}" alt="{{ rec.title }}" width="150">
+                {% else %}
+                    <p>[No poster available]</p>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% elif movie %}
+    <p>No recommendations found. Try another title.</p>
+{% endif %}
+
+</body>
+</html>
